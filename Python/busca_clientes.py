@@ -1,100 +1,115 @@
 def login_check(login, password):
-      if login == "admin" and password == "1234":
-          print("Acesso Permitido !")
-          return True
-          
-      else:
-          print("Acesso negado !"
-          "\nTente novamente !")
+    if login == "admin" and password == "1234":
+        print("\nAcesso permitido!")
+        return True
 
-          return False
-            
+    print("\nAcesso negado!")
+    print("Tente novamente!")
+    return False
+
+
 def search_clients(name):
-    while True:
-      name = input("Digite o nome do cliente que deseja consultar: ")
-      for register in clients:
-          if register == name:
-                final_register = f"\nNome: {register["nome"]}" f"\nTelefone: {register["nome"]}" f"\nProcedimento: {register["procedimento"]}"
-                return final_register
-          break
-      
-      else:
-        print("\nCliente não Encontrado !"
-             "\nPor favor tente denovo !")
-              
-      return None
-         
+    for register in clients:
+        if register["nome"] == name:
+            return register
+
+    print("\nCliente não encontrado!")
+    print("Por favor, tente novamente!")
+    return None
+
+
 clients = [
-    {"id": 1,
-      "nome": "Maria Silva",
-      "telefone": "31 99999-9999",
-        "procedimento": "Limpeza de pele"},
-
-    {"id": 2,
-      "nome": "João Santos",
+    {
+        "id": 1,
+        "nome": "Maria Silva",
+        "telefone": "31 99999-9999",
+        "procedimento": "Limpeza de pele"
+    },
+    {
+        "id": 2,
+        "nome": "João Santos",
         "telefone": "31 98888-8888",
-          "procedimento": "Microagulhamento"},
-
-    {"id": 3,
-      "nome": "Ana Costa",
+        "procedimento": "Microagulhamento"
+    },
+    {
+        "id": 3,
+        "nome": "Ana Costa",
         "telefone": "31 97777-7777",
-          "procedimento": "Drenagem Linfática"},
-
-    {"id": 4,
-      "nome": "Pedro Oliveira",
+        "procedimento": "Drenagem Linfática"
+    },
+    {
+        "id": 4,
+        "nome": "Pedro Oliveira",
         "telefone": "31 96666-6666",
-          "procedimento": "Massagem Relaxante"}
+        "procedimento": "Massagem Relaxante"
+    }
 ]
 
-while True:
 
-  login = input("Por favor, digite seu login: ")
-  password = input("Por favor digite sua senha: ")
-
-  check_result = login_check(login, password)
-      
-  if check_result:
-    choice = input("\n" \
-                    "\nBem vindo ao BD Clinica"
-                    "\nEscolha uma opção de consulta"
-                    "\n(1) Consultar procedimentos disponíveis" 
-                    "\n(2) Consultar Cadastros"
-                    "\n(3) Sair"
-                    "\n"
-                    "\n- ")
-
-    if choice == "3":
-        print("\nBanco de dados encerrado !")
-        break
-
-    if choice == "2":
-        if search_clients:
-         print("")
+procedimentos = [
+    "Limpeza de pele",
+    "Microagulhamento",
+    "Drenagem Linfática",
+    "Massagem Relaxante"
+]
 
 
-    elif choice == "1":
-        for cliente in clients:
-          print(f"Procedimentos Disponiveis : {cliente['Procedimento']}")
+print("-" * 30)
 
-    else:
-        print("Opção inválida")
+login = input("Por favor, digite seu login: ")
+password = input("Por favor, digite sua senha: ")
 
+print("-" * 30)
 
-
-    
+check_result = login_check(login, password)
 
 
+if check_result:
+
+    while True:
+
+        choice = input(
+            "\nBem-vindo ao BD Clínica"
+            "\nEscolha uma opção de consulta"
+            "\n(1) Consultar procedimentos disponíveis"
+            "\n(2) Consultar cadastros"
+            "\n(3) Sair"
+            "\nDigite sua opção: "
+        )
+
+        if choice == "1":
+
+            print("\nProcedimentos disponíveis:")
+
+            for procedimento in procedimentos:
+                print(f"- {procedimento}")
+
+        elif choice == "2":
+
+            name = input(
+                "Digite o nome do cliente que deseja consultar: "
+            )
+
+            client = search_clients(name)
+
+            if client:
+                print("\nCliente encontrado com sucesso!")
+                print(f"ID: {client['id']}")
+                print(f"Nome: {client['nome']}")
+                print(f"Telefone: {client['telefone']}")
+                print(f"Procedimento: {client['procedimento']}")
+
+        elif choice == "3":
+
+            print("\nBanco de dados encerrado!")
+            break
+
+        else:
+
+            print("\nOpção inválida!")
 
 
 
-   
 
 
-
-
-
-
-
-
-
-
+ 
