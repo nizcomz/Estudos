@@ -3,7 +3,7 @@ import json
 
 def load_clients():
 
-    with open("BD_Clientes/clientes.json", "r", encoding="utf-8") as file:
+    with open("BD_Clientes/clients.json", "r", encoding="utf-8") as file:
         clients = json.load(file)
 
     return clients
